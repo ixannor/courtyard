@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Castle Ixanor</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="background"></div>
+    <!-- <div class="stars"></div> -->
+    <div class="fog"></div>
+    <div class="overlay"></div>
+    <div class="firefly"></div>
+
+    <header>
+      <div class="logo">Castle Ixanor</div>
+
+      <nav>
+        <a href="#">Courtyard</a>
+
+        <a href="#">Kingdom</a>
+
+        <a href="#">Services</a>
+
+        <a href="#">Logs</a>
+      </nav>
+    </header>
+    <!-- <div class="cursor"></div> -->
+    <section class="hero">
+      <h1>Castle Ixanor</h1>
+     
+      <div id="greeting"></div>
+
+      <p>Knowledge is the strongest weapon.</p>
+      <h2 id="typing"></h2>
+    </section>
+
+    <section class="dashboard">
+      <div class="left-panel">
+        <div class="panel">
+          <h2>Kingdom Status</h2>
+
+          <div class="stat">
+            <span>⚒ Workers</span>
+            <span id="cpu-value">--</span>
+          </div>
+
+          <div class="stat">
+            <span>🏹 Memory</span>
+            <span id="ram-value">--</span>
+          </div>
+
+          <div class="stat">
+            <span>🛡 Armory</span>
+            <span id="disk-value">--</span>
+          </div>
+
+          <div class="stat">
+            <span>⌛ Realm Age</span>
+            <span id="uptime-value">--</span>
+          </div>
+
+          <div class="stat">
+            <span>🐳 Docker</span>
+            <span id="docker-value">--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="center-panel">
+        <div class="cards">
+          <div class="card">
+            <h3>AI Chamber</h3>
+            <div id="ai-icon" class="card-icon">
+              <img src="assets/images/AI.png" alt="AI Icon" />
+            </div>
+            <p>Open WebUI</p>
+            <button class="enter" data-target="ai">ENTER</button>
+          </div>
+
+          <div class="card">
+            <h3>Grand Library</h3>
+            <div id="library-icon" class="card-icon">
+              <img src="assets/images/Library.png" alt="Library Icon" />
+            </div>
+            <p>Nextcloud</p>
+
+            <button class="enter" data-target="library">ENTER</button>
+          </div>
+
+          <div class="card">
+            <h3>Workshop</h3>
+            <div id="workshop-icon" class="card-icon">
+              <img src="assets/images/Workshop.png" alt="Workshop Icon" />
+            </div>
+            <p>Portainer</p>
+
+            <button class="enter" data-target="workshop">ENTER</button>
+          </div>
+
+          <div class="card">
+            <h3>Gatehouse</h3>
+            <div id="gatehouse-icon" class="card-icon">
+              <img src="assets/images/Gatehouse.png" alt="Gatehouse Icon" />
+            </div>
+            <p>Nginx Proxy Manager</p>
+
+            <button class="enter" data-target="gatehouse">ENTER</button>
+          </div>
+
+          <div class="card">
+            <h3>Watchtower</h3>
+            <div id="watchtower-icon" class="card-icon">
+              <img src="assets/images/Watchtower.png" alt="Watchtower Icon" />
+            </div>
+            <p>Pi-hole</p>
+
+            <button class="enter" data-target="watchtower">ENTER</button>
+          </div>
+
+          <div class="card">
+            <h3>Our Picks</h3>
+
+            <p>Web Affiliate</p>
+
+            <button class="enter" data-target="market">ENTER</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="panel">
+          <h2>Activity Log</h2>
+
+          <ul>
+            <li>OpenWebUI Online</li>
+
+            <li>Nextcloud Running</li>
+
+            <li>Docker Healthy</li>
+
+            <li>Cloudflare Connected</li>
+
+            <li>Homepage Active</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div id="suhu">Castle Grounds 23°C</div>
+
+      <div id="clock">23:58</div>
+    </footer>
+
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

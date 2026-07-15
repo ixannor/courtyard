@@ -1,0 +1,680 @@
+/* ===========================
+   Castle Ixanor v0.1
+=========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  /* font-family: "Inter", sans-serif; */
+
+  color: #f5f5f5;
+
+  min-height: 100vh;
+
+  overflow-x: hidden;
+
+  background: #0b1017;
+}
+
+/* ===========================
+BACKGROUND
+=========================== */
+
+.background {
+  position: fixed;
+
+  inset: 0;
+
+  background-image: url("assets/images/castle.png");
+
+  background-size: contain;
+
+  background-position: center;
+
+  /* filter: brightness(0.5); */
+
+  z-index: -3;
+}
+
+.overlay {
+  position: fixed;
+
+  inset: 0;
+
+  /* background:
+    radial-gradient(circle at top, rgba(255, 214, 80, 0.08), transparent 35%),
+    linear-gradient(rgba(8, 10, 14, 0.25), rgba(8, 10, 14, 0.75));
+
+  backdrop-filter: blur(2px); */
+
+  z-index: -2;
+}
+
+/* ===========================
+HEADER
+=========================== */
+
+header {
+  width: 100%;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 28px 70px;
+}
+
+.logo {
+  font-family: "Cinzel", serif;
+
+  font-size: 32px;
+
+  font-weight: 700;
+
+  color: #e8c76a;
+
+  letter-spacing: 2px;
+
+  text-shadow: 0 0 10px rgba(255, 210, 80, 0.5);
+}
+
+nav {
+  display: flex;
+
+  gap: 30px;
+}
+
+nav a {
+  font-family: "Cinzel";
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  transition: 0.3s;
+  opacity: 0.8;
+}
+
+nav a:hover {
+  color: #f5cf72;
+  text-shadow: 0 0 25px rgba(255, 210, 80, 0.35);
+  opacity: 1;
+}
+
+/* ===========================
+HERO
+=========================== */
+
+.hero {
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 60px;
+}
+
+.hero h1 {
+  font-family: "Cinzel Decorative", serif;
+  color: #e8c76a;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 70px;
+  letter-spacing: 6px;
+  /* color: #fff; */
+  /* text-shadow: 0 0 25px rgba(255, 210, 80, 0.35); */
+  animation: heroGlow 2s infinite alternate;
+}
+
+
+@keyframes heroGlow {
+  from {
+    text-shadow: 0 0 10px rgba(255, 210, 120, 0.3);
+  }
+
+  to {
+    text-shadow: 0 0 35px rgba(255, 210, 120, 0.8);
+  }
+}
+
+.hero p {
+  letter-spacing: 6px;
+  color: #e8c76a;
+  margin-top: 15px;
+  font-family: "Cinzel";
+  /* color: #d0d0d0; */
+  font-size: 15px;
+  font-style: italic;
+}
+
+#greeting {
+  margin-top: 15px;
+  color: #e8c76a;
+  letter-spacing: 6px;
+}
+
+#suhu {
+  background: url("assets/images/card-landscape.png") center/100% 100% no-repeat;
+  width: 300px;
+  aspect-ratio: 3/1;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  font-family: "Cinzel";
+  color: #d8d8d8;
+}
+
+#clock {
+  background: url("assets/images/card-landscape.png") center/100% 100% no-repeat;
+  width: 300px;
+  aspect-ratio: 3/1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cinzel";
+  color: #d8d8d8;
+}
+
+/* ===========================
+GRID
+=========================== */
+
+.dashboard {
+  width: min(1500px, 92%);
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns:
+    280px
+    1fr
+    300px;
+
+  gap: 30px;
+}
+
+/* ===========================
+SIDE PANEL
+=========================== */
+
+.panel {
+  background: url("assets/images/card.png") center/100% 100% no-repeat;
+
+  /* border: 1px solid rgba(255, 220, 120, 0.15); */
+
+  /* border-radius: 20px; */
+
+  /* backdrop-filter: blur(16px); */
+
+  padding: 25px;
+
+  /* box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45); */
+}
+
+.panel h2 {
+  font-family: "Cinzel Decorative";
+  width: 100%;
+
+  margin-bottom: 20px;
+
+  color: #f4d37b;
+}
+
+.left-panel {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  /* gap: 20px; */
+} 
+
+.stat {
+  font-family: "Cinzel";
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+
+  gap: 16px;
+
+  padding: 12px 0;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stat span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+.stat:last-child {
+  border-bottom: none;
+}
+
+.stat span:last-child {
+  color: #d7c188;
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+/* ===========================
+CARDS
+=========================== */
+
+.cards {
+  display: grid;
+
+  grid-template-columns: repeat(3, 250px);
+  
+  gap: 28px;
+  justify-content: center;
+}
+
+.card h3 {
+  font-family: "Cinzel Decorative", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 20px;
+  text-align: center;
+}
+
+.card p {
+  font-family: "Cinzel Decorative", serif;
+  font-weight: 400;
+  font-size: 14px;
+  text-align: center;
+}
+
+.card {
+  position: relative;
+  
+  width: 260px;
+  /* height:260px; */
+  aspect-ratio: 1/1;
+
+  background: none;
+  border: none;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.card img {
+  width: 80px;
+  aspect-ratio: 1/1;
+
+  object-fit: contain;
+
+  /* margin: 18px 0 12px; */
+
+  user-select: none;
+  pointer-events: none;
+  margin-bottom: 12px;
+  /* drop-shadow(0 0 8px rgba(155, 110, 255, 0.8)) */
+  filter: drop-shadow(0 0 22px rgba(155, 110, 255, 0.45));
+}
+
+#ai-icon{
+  filter: drop-shadow(0 0 22px rgba(155, 110, 255, 0.45));
+}
+
+#library-icon{
+  filter: drop-shadow(0 0 22px rgba(2, 119, 253, 0.45));
+}
+
+#workshop-icon{
+  filter: drop-shadow(0 0 22px rgba(243, 198, 0, 0.45));
+}
+
+#gatehouse-icon{
+  filter: drop-shadow(0 0 22px rgba(243, 198, 0, 0.45));
+}
+
+#watchtower-icon{
+  filter: drop-shadow(0 0 22px rgba(170, 139, 1, 0.45));
+}
+
+.card-icon {
+  width: 90px;
+  height: 90px;
+
+  object-fit: contain;
+
+  margin: 18px 0 12px;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: url("assets/images/card.png") center/100% 100% no-repeat;
+
+  pointer-events: none;
+  z-index: 0;
+  gap: .5px;
+  pointer-events: none;
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+
+  /* border-color: #eac76d;
+
+  box-shadow: 0 0 18px rgba(255, 215, 109, 0.25); */
+}
+
+.card h3 {
+  font-family: "Cinzel";
+
+  margin-bottom: 14px;
+
+  color: #f3cf77;
+}
+
+.card p {
+  color: #d0d0d0;
+
+  margin-bottom: 10px;
+}
+
+.card button {
+  border: none;
+
+  padding: 12px 22px;
+
+  border-radius: 10px;
+
+  background: linear-gradient(#c79b2d, #f5d57b);
+
+  color: #222;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.card button:hover {
+  transform: scale(1.2);
+}
+
+.card::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: 22px;
+
+  background: radial-gradient(
+    circle at var(--x) var(--y),
+    rgba(255, 220, 120, 0.18),
+    transparent 45%
+  );
+
+  opacity: 0;
+
+  transition: 0.25s;
+}
+
+.card:hover::after {
+  opacity: 1;
+  pointer-events: none;
+}
+
+.card {
+  opacity: 0;
+
+  transform: translateY(40px);
+
+  animation:
+    fade 0.8s forwards,
+    floating 5s ease-in-out infinite 0.8s;
+}
+
+.card:nth-child(1) {
+  animation-delay: 0s, 0.8s;
+}
+
+.card:nth-child(2) {
+  animation-delay: 0.15s, 1s;
+}
+
+.card:nth-child(3) {
+  animation-delay: 0.3s, 1.2s;
+}
+
+.card:nth-child(4) {
+  animation-delay: 0.45s, 1.4s;
+}
+
+@keyframes fade {
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* .card{
+
+animation:
+
+float 5s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-8px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+} */
+
+/* ===========================
+LOG
+=========================== */
+
+ul {
+  list-style: none;
+}
+
+li {
+  font-family: "Cinzel";
+  margin: 15px 0;
+
+  color: #d8d8d8;
+}
+
+/* ===========================
+FOOTER
+=========================== */
+
+footer {
+  width: min(1500px, 92%);
+
+  margin: 70px auto;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  color: #bdbdbd;
+}
+
+/* ===========================
+RESPONSIVE
+=========================== */
+
+@media (max-width: 1200px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    flex-direction: column;
+
+    gap: 25px;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+}
+
+/* KURSOR */
+
+/* .cursor{
+
+width:18px;
+
+height:18px;
+
+position:fixed;
+
+border-radius:50%;
+
+background:#ffd76d;
+
+pointer-events:none;
+
+filter:blur(4px);
+
+z-index:999;
+
+} */
+
+/* stars -------------------------*/
+
+/* .stars{
+
+position:fixed;
+
+inset:0;
+
+background-image:
+radial-gradient(white 1px, transparent 1px);
+
+background-size:90px 90px;
+
+opacity:.4;
+
+animation:blink 5s infinite;
+
+pointer-events:none;
+
+}
+
+@keyframes blink{
+
+50%{
+
+opacity:.7;
+
+}
+
+} */
+
+/* ======================= FOG ========================= */
+
+.fog {
+  position: fixed;
+
+  bottom: 0;
+
+  width: 220%;
+
+  height: 250px;
+
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.089));
+
+  filter: blur(45px);
+
+  animation: fog 60s linear infinite;
+
+  pointer-events: none;
+}
+
+@keyframes fog {
+  from {
+    transform: translateX(-40%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.firefly {
+  position: fixed;
+
+  width: 5px;
+
+  height: 5px;
+
+  background: #ffd76d;
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 15px #ffd76d;
+
+  animation: fly 8s infinite ease-in-out;
+}

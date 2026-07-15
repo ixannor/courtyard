@@ -1,0 +1,31 @@
+services:
+  affiliate:
+    image: nginx:alpine
+    container_name: courtyard
+
+    restart: unless-stopped
+
+    ports:
+      - "3005:80"
+
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+
+    networks:
+      - castle-network
+
+  scribe:
+    build: ./scribe
+    container_name: scribe
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    networks:
+      - castle-network
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+networks:
+  castle-network:
+    external: true
